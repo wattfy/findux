@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Findux</title>
+<meta name="description" content="Finanças pessoais: lance gastos falando, acompanhe orçamento e divida com quem mora com você.">
+<meta name="theme-color" content="#15603a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Findux">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Carregando -->
+<section class="screen center" id="s-load">
+<div class="brand"><img src="icon.svg" alt="" width="64" height="64"><h1>Findux</h1></div>
+<p id="loadmsg" class="note">Carregando…</p>
+<button id="retry" class="hid">Tentar de novo</button>
+</section>
+
+<!-- Login -->
+<section class="screen center hid" id="s-auth">
+<div class="brand"><img src="icon.svg" alt="" width="64" height="64"><h1>Findux</h1></div>
+<form id="af" class="authcard" novalidate>
+<h2 id="atitle">Entrar</h2>
+<label class="fg hid" id="a-nome-w"><span>Seu nome</span><input id="a-nome" autocomplete="name" maxlength="40"></label>
+<label class="fg"><span>E-mail</span><input id="a-email" type="email" autocomplete="email" inputmode="email" required></label>
+<label class="fg"><span>Senha</span><input id="a-senha" type="password" autocomplete="current-password" minlength="6" required></label>
+<button type="submit" class="primary" id="a-go">Entrar</button>
+<p id="amsg" class="note" role="status"></p>
+<div class="alinks"><button type="button" id="a-troca" class="link">Criar conta</button><button type="button" id="a-esqueci" class="link">Esqueci a senha</button></div>
+</form>
+</section>
+
+<!-- Nova senha -->
+<section class="screen center hid" id="s-reset">
+<div class="brand"><img src="icon.svg" alt="" width="64" height="64"><h1>Findux</h1></div>
+<form id="rf" class="authcard">
+<h2>Nova senha</h2>
+<label class="fg"><span>Digite a nova senha</span><input id="r-senha" type="password" autocomplete="new-password" minlength="6" required></label>
+<button type="submit" class="primary">Salvar senha</button>
+<p id="rmsg" class="note" role="status"></p>
+</form>
+</section>
+
+<!-- App -->
+<section class="screen hid" id="s-app">
+<div class="hb"><div class="wrap">
+<header class="top">
+<h1>Findux</h1>
+<div class="mnav"><button id="prev" aria-label="Mês anterior">‹</button><b id="mlabel"></b><button id="next" aria-label="Próximo mês">›</button></div>
+</header>
+<p id="sync"></p>
+<section class="hero">
+<p class="lbl" id="saldolbl">Saldo do mês</p>
+<p class="big" id="saldo">R$ 0,00</p>
+<div class="flow">
+<div><span class="lbl">Entradas</span><strong class="in" id="tin">R$ 0,00</strong></div>
+<div><span class="lbl">Saídas</span><strong class="out" id="tout">R$ 0,00</strong></div>
+</div>
+<div class="say">
+<label for="say">Fale ou escreva o que aconteceu</label>
+<textarea id="say" rows="2" placeholder="Ex.: gastei 45 no ifood ontem no crédito e recebi 300 de um freela"></textarea>
+<div class="row">
+<button id="mic" class="hid" aria-label="Falar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<button id="go">Interpretar</button>
+<button id="manual">Lançar à mão</button>
+</div>
+<p id="saymsg" role="status"></p>
+<div class="pv" id="pv"></div>
+</div>
+</section>
+</div></div>
+<div class="wrap"><main id="view"></main></div>
+
+<nav class="tabs" aria-label="Seções">
+<button data-v="resumo" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumo</button>
+<button data-v="lanc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Lançamentos</button>
+<button data-v="orc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Orçamento</button>
+<button data-v="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mais</button>
+</nav>
+</section>
+
+<div class="ov" id="ov">
+<form class="sheet" id="fm">
+<h3 id="fmt">Novo lançamento</h3>
+<input type="hidden" id="f-id">
+<div class="seg"><input type="radio" name="tipo" id="f-out" value="saida" checked><label for="f-out">Saída</label><input type="radio" name="tipo" id="f-in" value="entrada"><label for="f-in">Entrada</label></div>
+<div class="g2">
+<label class="fg"><span id="f-vl">Valor</span><input id="f-valor" inputmode="decimal" placeholder="0,00" required></label>
+<label class="fg"><span>Data</span><input type="date" id="f-data" required></label>
+</div>
+<label class="fg"><span>Descrição</span><input id="f-desc" maxlength="80" placeholder="Ex.: Mercado do bairro"></label>
+<div class="g2">
+<label class="fg"><span>Categoria</span><select id="f-cat"></select></label>
+<label class="fg"><span>Pagamento</span><select id="f-pag"></select></label>
+</div>
+<div class="g2" id="f-extra">
+<label class="fg"><span>Parcelas</span><input type="number" id="f-parc" min="1" max="24" value="1" inputmode="numeric"></label>
+<label class="chk"><input type="checkbox" id="f-rec"> Repetir todo mês</label>
+</div>
+<div class="row"><button type="button" id="f-cancel">Cancelar</button><button type="submit" class="primary">Salvar</button></div>
+</form>
+</div>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tundo">Desfazer</button></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
