@@ -4,7 +4,7 @@ App de finanças pessoais para celular: lance gastos falando ou digitando (a IA 
 
 ## Como está montado
 
-- `docs/`: o app (HTML, CSS e JavaScript puros), publicado pelo GitHub Pages. Pode ser instalado na tela inicial do celular.
+- `docs/`: o app (HTML, CSS e JavaScript puros), publicado pelo GitHub Pages em https://findux.duxdata.com.br/. Pode ser instalado na tela inicial do celular.
 - Supabase, projeto **Findux**: login, banco de dados com regras de acesso (cada pessoa só vê as carteiras de que participa) e atualização ao vivo entre quem divide a carteira. O esquema está na migração `esquema_financas`, no histórico de migrações do projeto.
 - `supabase/functions/interpretar/`: função do servidor que manda a frase para a API do Claude e devolve os lançamentos. Só atende usuários logados.
 
